@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Create compatibility menu structure matching account_reports enterprise -->
+    
+    <!-- Partner Reports Menu - Required by selferp modules -->
+    <menuitem id="account_reports_partners_reports_menu"
+              name="Multi-Currency Partner Reports"
+              parent="accounting_pdf_reports.menu_finance_partner_reports"
+              sequence="50"/>
+    
+    <!-- Report Management Menu - For administrative access -->
+    <menuitem id="account_reports_management_menu"
+              name="Report Management"
+              parent="account.menu_finance_reports"
+              sequence="100"/>
+    
+    <!-- Action for managing account.report records -->
+    <record id="action_account_report_tree" model="ir.actions.act_window">
+        <field name="name">Account Reports</field>
+        <field name="res_model">account.report</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Menu item for report management -->
+    <menuitem id="menu_account_reports"
+              name="Manage Reports"
+              parent="account_reports_management_menu"
+              action="action_account_report_tree"
+              sequence="10"/>
+</odoo>

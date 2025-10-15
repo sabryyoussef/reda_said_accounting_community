@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <!-- Template customization commented out temporarily for installation -->
+    <!-- Can be re-enabled after modules are installed and working -->
+    <!-- <template id="line_template_partner_ledger_report_contract" inherit_id="selferp_partner_ledger_multi_currency.line_template_partner_ledger_multi_currency">
+        ... template code ...
+    </template> -->
+
+
+    <!-- Template customization commented out temporarily for installation -->
+    <!-- <template id="partner_ledger_search_template_extra_options_group_by_contract" inherit_id="selferp_l10n_ua_ext.partner_ledger_search_template_extra_options">
+        ... template code ...
+    </template> -->
+
+
+</odoo>

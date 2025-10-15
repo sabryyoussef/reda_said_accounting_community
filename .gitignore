@@ -1,0 +1,49 @@
+# Odoo installation (too large for git)
+odoo16/
+
+# Odoo configuration files (may contain sensitive data)
+odoo16_conf/
+
+# Third-party modules (can be downloaded separately)
+custom_addons/om_account_accountant-16.0.1.0.0/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+venv/
+env/
+
+# Odoo
+*.pyc
+*.pyo
+*.log
+*.pot
+*.mo
+filestore/
+sessions/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+.cursor/
+
+# Database backups
+*.sql
+*.dump
+

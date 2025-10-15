@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- account.report TREE/FORM -->
+    <record id="view_account_report_tree" model="ir.ui.view">
+        <field name="name">account.report.tree</field>
+        <field name="model">account.report</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="root_report_id"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_report_form" model="ir.ui.view">
+        <field name="name">account.report.form</field>
+        <field name="model">account.report</field>
+        <field name="arch" type="xml">
+            <form string="Account Report">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="root_report_id"/>
+                        </group>
+                        <group>
+                            <field name="filter_partner"/>
+                            <field name="filter_date"/>
+                            <field name="filter_account_type"/>
+                            <field name="filter_journals"/>
+                            <field name="filter_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="search_template"/>
+                        <field name="main_template"/>
+                    </group>
+                    <notebook>
+                        <page string="Columns">
+                            <field name="column_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="expression_label"/>
+                                    <field name="figure_type"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Lines">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- account.report.column -->
+    <record id="view_account_report_column_tree" model="ir.ui.view">
+        <field name="name">account.report.column.tree</field>
+        <field name="model">account.report.column</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="expression_label"/>
+                <field name="figure_type"/>
+                <field name="report_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_report_column_form" model="ir.ui.view">
+        <field name="name">account.report.column.form</field>
+        <field name="model">account.report.column</field>
+        <field name="arch" type="xml">
+            <form string="Report Column">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="expression_label"/>
+                            <field name="figure_type"/>
+                            <field name="report_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Expressions">
+                            <field name="expression_ids">
+                                <tree editable="bottom">
+                                    <field name="label"/>
+                                    <field name="name"/>
+                                    <field name="formula"/>
+                                    <field name="engine"/>
+                                    <field name="line_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- account.report.line -->
+    <record id="view_account_report_line_tree" model="ir.ui.view">
+        <field name="name">account.report.line.tree</field>
+        <field name="model">account.report.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="sequence"/>
+                <field name="report_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_report_line_form" model="ir.ui.view">
+        <field name="name">account.report.line.form</field>
+        <field name="model">account.report.line</field>
+        <field name="arch" type="xml">
+            <form string="Report Line">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="sequence"/>
+                        <field name="report_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Expressions">
+                            <field name="expression_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="formula"/>
+                                    <field name="column_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- account.report.expression -->
+    <record id="view_account_report_expression_tree" model="ir.ui.view">
+        <field name="name">account.report.expression.tree</field>
+        <field name="model">account.report.expression</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="label"/>
+                <field name="name"/>
+                <field name="formula"/>
+                <field name="engine"/>
+                <field name="column_id"/>
+                <field name="line_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_report_expression_form" model="ir.ui.view">
+        <field name="name">account.report.expression.form</field>
+        <field name="model">account.report.expression</field>
+        <field name="arch" type="xml">
+            <form string="Expression">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="label"/>
+                            <field name="name"/>
+                            <field name="engine"/>
+                        </group>
+                        <group>
+                            <field name="column_id"/>
+                            <field name="line_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="formula"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action (duplicated here for clarity if menus file loads after this) -->
+    <record id="action_account_report_tree" model="ir.actions.act_window">
+        <field name="name">Account Reports</field>
+        <field name="res_model">account.report</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

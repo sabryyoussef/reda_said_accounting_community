@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Base templates for compatibility with account_reports enterprise -->
+    
+    <!-- Base line template for reports -->
+    <template id="line_template">
+        <t t-foreach="lines" t-as="line">
+            <tr t-att-class="line.get('class', '')">
+                <t t-call="selferp_account_reports_compat.line_template_content"/>
+            </tr>
+        </t>
+    </template>
+
+    <!-- Line template content -->
+    <template id="line_template_content">
+        <td t-att-class="'o_account_report_name_ellipsis'">
+            <span class="account_report_line_name" t-esc="line.get('name', '')"/>
+        </td>
+    </template>
+    
+    <!-- Partner ledger specific line template - base for selferp modules to inherit -->
+    <!-- Must match enterprise structure for hasclass() xpath to work -->
+    <template id="line_template_partner_ledger_report">
+        <t t-foreach="lines" t-as="line">
+            <tr t-att-class="line.get('class', '')">
+                <td t-att-class="'o_account_report_name_ellipsis'">
+                    <!-- Important: t-attf-class needed for hasclass() to work in inherited templates -->
+                    <span t-attf-class="account_report_line_name" t-esc="line.get('name', '')"/>
+                </td>
+            </tr>
+        </t>
+    </template>
+
+    <!-- Search template for report filters -->
+    <template id="search_template">
+        <div class="o_account_reports_filter">
+            <div class="o_account_reports_filter_buttons">
+                <!-- Filter buttons will be rendered here -->
+                <div class="btn-group dropdown o_account_reports_filter_account_type">
+                    <!-- Account type filter placeholder -->
+                </div>
+            </div>
+            <div id="extra_options_dropdown">
+                <t t-call="selferp_account_reports_compat.search_template_extra_options"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- Search template extra options -->
+    <template id="search_template_extra_options">
+        <div class="o_account_reports_extra_options">
+            <!-- Extra filter options will be rendered here -->
+        </div>
+    </template>
+
+    <!-- Print template for reports -->
+    <template id="report_account_report_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <h2 t-esc="doc.name"/>
+                    <p t-if="doc.description" t-esc="doc.description"/>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
